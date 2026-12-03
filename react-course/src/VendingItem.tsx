@@ -1,12 +1,17 @@
 type Props = {
     name: string;
+    count: number;
+    onAddToCart: () => void;
 }
 
-export function VendingItem({ name }: Props) {
+export function VendingItem({ name, count, onAddToCart }: Props) {
 
-    function handleClick() {
-        console.log(name);
-    }
+    const isOutOfStock = count <= 0;
 
-    return <button onClick={handleClick}>1x {name}</button>
+    return (
+        <div>
+            <button onClick={onAddToCart}>{count}x {name}</button>
+            {isOutOfStock && <div style={{color: 'red'}}>Out of stock</div>}
+        </div>
+    );
 }
