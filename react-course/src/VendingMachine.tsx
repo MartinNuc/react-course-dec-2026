@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { VendingItem } from "./VendingItem";
 import type { Item } from "./types";
+import { Dropdown } from "./Dropdown";
 
 export function VendingMachine() {
     const [items, setItems] = useState<Item[]>([
@@ -9,6 +10,7 @@ export function VendingMachine() {
         { id: 't893h4fiou', name: 'Mars', count: 5, price: 25 }
     ]);
     const [cart, setCart] = useState<Item[]>([]);
+    const [wallet, setWallet] = useState(0);
 
     function handleAddToCart(addedItem: Item) {
         const noveItems = items.map(item => {
@@ -27,10 +29,20 @@ export function VendingMachine() {
         setCart([...cart, addedItem]);
     }
 
+    function addCoins(coins: number) {
+        setWallet(wallet + coins);
+    }
+
     const total = cart.map(item => item.price).reduce((acc, curr) => acc + curr, 0);
 
     return (
         <div>
+            Penize: {wallet}
+            <Dropdown label="Insert coins">
+                <button onClick={() => addCoins(10)}>+ 10 coins</button>
+                <button onClick={() => addCoins(20)}>+ 20 coins</button>
+                <button onClick={() => addCoins(30)}>+ 30 coins</button>
+            </Dropdown>
             <div>Kosik:</div>
             <ul>
                 {cart.map(item => <li>{item.name}</li>)}

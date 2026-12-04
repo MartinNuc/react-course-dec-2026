@@ -1,4 +1,5 @@
 import { Counter } from './Counter';
+import { Dropdown } from './Dropdown';
 import {Table} from './Table';
 import { VendingMachine } from './VendingMachine';
 
@@ -12,6 +13,10 @@ function App() {
       <button type="button" onClick={() => console.log('Hello')}>
         Hello world
       </button>
+
+      <Dropdown label="Open dropdown">
+        Hello, this is dropdown!
+      </Dropdown>
 
       <Table pole={input} />
 
