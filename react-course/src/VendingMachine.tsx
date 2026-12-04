@@ -9,17 +9,18 @@ export function VendingMachine() {
         { id: 'rh9rh2iofo', name: 'Fidorka', count: 5, price: 15 },
         { id: 't893h4fiou', name: 'Mars', count: 5, price: 25 }
     ]);
+
     const [cart, setCart] = useState<Item[]>([]);
     const [wallet, setWallet] = useState(0);
 
     function handleAddToCart(addedItem: Item) {
         const noveItems = items.map(item => {
-            
+
             const isOutOfStock = item.count <= 0;
             const isItemToDecrement = item.id === addedItem.id;
 
             if (isItemToDecrement && !isOutOfStock) {
-                return {...item, count: item.count - 1};
+                return { ...item, count: item.count - 1 };
             } else {
                 return item;
             }
@@ -48,11 +49,11 @@ export function VendingMachine() {
                 {cart.map(item => <li>{item.name}</li>)}
             </ul>
             Total: {total}
-            {items.map(item => <VendingItem 
-                                    key={item.id}
-                                    item={item}
-                                    onAddToCart={() => handleAddToCart(item)}
-                                />)}
+            {items.map(item => <VendingItem
+                key={item.id}
+                item={item}
+                onAddToCart={() => handleAddToCart(item)}
+            />)}
         </div>
     )
 }
