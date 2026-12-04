@@ -2,6 +2,7 @@ import { useState } from "react";
 import { VendingItem } from "./VendingItem";
 import type { Item } from "./types";
 import { Dropdown } from "./Dropdown";
+import { AutoFocusInput } from "./AutofocusInput";
 
 export function VendingMachine() {
     const [items, setItems] = useState<Item[]>([
@@ -43,6 +44,7 @@ export function VendingMachine() {
                 <button onClick={() => addCoins(10)}>+ 10 coins</button>
                 <button onClick={() => addCoins(20)}>+ 20 coins</button>
                 <button onClick={() => addCoins(30)}>+ 30 coins</button>
+                <AutoFocusInput />
             </Dropdown>
             <div>Kosik:</div>
             <ul>
