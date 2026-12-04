@@ -1,16 +1,17 @@
+import type { Item } from "./types";
+
 type Props = {
-    name: string;
-    count: number;
+    item: Item;
     onAddToCart: () => void;
 }
 
-export function VendingItem({ name, count, onAddToCart }: Props) {
+export function VendingItem({ item, onAddToCart }: Props) {
 
-    const isOutOfStock = count <= 0;
+    const isOutOfStock = item.count <= 0;
 
     return (
         <div>
-            <button onClick={onAddToCart}>{count}x {name}</button>
+            <button onClick={onAddToCart}>{item.count}x {item.name} ({item.price},-)</button>
             {isOutOfStock && <div style={{color: 'red'}}>Out of stock</div>}
         </div>
     );
