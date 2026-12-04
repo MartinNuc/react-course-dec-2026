@@ -1,24 +1,13 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-
-type JokeResponse = {
-    value: string;
-}
+import { useJoke } from "./useJoke";
 
 export function Joke() {
-    const [joke, setJoke] = useState<string | null>(null);
-
-    useEffect(() => {
-        fetchJoke();
-    }, []);
-
-    async function fetchJoke() {
-        const response = await axios.get<JokeResponse>('https://api.chucknorris.io/jokes/random');
-        setJoke(response.data.value);
-    }
+    const { joke, history, isLoading, reload } = useJoke();
 
     return <div>
-        <button onClick={fetchJoke}>nacti joke</button>
-        <p>{joke}</p>
+        <button onClick={reload}>nacti joke</button>
+        {isLoading ? <div>LOADING...</div> : <p>{joke}</p>}
+        <ul>
+            {history.map(joke => <li>{joke}</li>)}
+        </ul>
     </div>
 }
